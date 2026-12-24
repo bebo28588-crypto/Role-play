@@ -1,0 +1,21 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip -q roleplay-mod-v22.zip
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 9.2.1
+      - run: gradle build
+        working-directory: roleplay-mod-v12
+      - uses: actions/upload-artifact@v4
+        with:
+          name: roleplay-mod
+          path: roleplay-mod-v12/build/libs/*.jar
